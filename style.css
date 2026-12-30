@@ -1,0 +1,116 @@
+/* Tomorrow, served from this site (license: fonts/OFL.txt) */
+@font-face{font-family:Tomorrow;font-weight:300;font-display:swap;src:url(fonts/tomorrow-light.woff2) format("woff2")}
+@font-face{font-family:Tomorrow;font-weight:400;font-display:swap;src:url(fonts/tomorrow-regular.woff2) format("woff2")}
+@font-face{font-family:Tomorrow;font-weight:500;font-display:swap;src:url(fonts/tomorrow-medium.woff2) format("woff2")}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+/* With a mouse, zoom.js moves the page itself so the wheel direction can be reversed. */
+html.fly,html:has(body:not(.entered)){overflow:hidden}
+body{margin:0;background:#000;color:#fff;font-family:Tomorrow,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+img,iframe,canvas{display:block}
+iframe{border:0;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Track length sets how much scrolling the whole flight takes. */
+#track{height:800vh}
+.fly #track{height:1000vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#warp{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.scene{position:absolute;inset:0;visibility:hidden}
+.art{position:absolute;left:50%;top:50%;width:max(100vw,100svh);aspect-ratio:1;will-change:transform,opacity;
+  -webkit-mask:radial-gradient(closest-side,#000 70%,#0000);mask:radial-gradient(closest-side,#000 70%,#0000)}
+/* --fx/--fy: the point of the cover that sits mid-screen and that the camera flies into. */
+.art{translate:calc(var(--fx,50%)*-1) calc(var(--fy,50%)*-1);transform-origin:var(--fx,50%) var(--fy,50%)}
+#s2 .art{--fx:42%;--fy:43.4%;width:max(106vw,106svh)} /* the snake's eye */
+#s3 .art{--fy:36.5%;top:calc(50% - 2.5svh);width:min(115vw,126svh)}            /* the middle of the almond; whole boat still fits */
+/* Reflection blends into its surroundings: its own edge colours continue outwards as a glow
+   (stops sampled from the cover, top to bottom) and the picture fades into that, not into black. */
+#s3 .art{--w:min(115vw,126svh);--y0:calc(70svh - var(--w)*.365);-webkit-mask:none;mask:none}
+#s3 .art::before{content:"";position:absolute;left:50%;top:36.5%;width:var(--gw,102vw);height:140svh;translate:-50% -50%;
+  background:linear-gradient(#3b4d54 calc(var(--y0) + var(--w)*0),#3f5658 calc(var(--y0) + var(--w)*0.1),#4c7065 calc(var(--y0) + var(--w)*0.2),#6a8f70 calc(var(--y0) + var(--w)*0.3),#8dac7f calc(var(--y0) + var(--w)*0.4),#a3b889 calc(var(--y0) + var(--w)*0.5),#93ae88 calc(var(--y0) + var(--w)*0.6),#8ba985 calc(var(--y0) + var(--w)*0.7),#639179 calc(var(--y0) + var(--w)*0.8),#426865 calc(var(--y0) + var(--w)*0.9),#355259 calc(var(--y0) + var(--w)*1));
+  -webkit-mask:radial-gradient(closest-side,#000 30%,#000d 45%,#0009 60%,#0005 74%,#0002 87%,#0000);mask:radial-gradient(closest-side,#000 30%,#000d 45%,#0009 60%,#0005 74%,#0002 87%,#0000)}
+#s3 .art img{position:relative;
+  -webkit-mask:linear-gradient(90deg,#0000,#0003 7%,#000b 19%,#000 28% 72%,#000b 81%,#0003 93%,#0000),linear-gradient(#0000,#0008 7%,#000 15% var(--b1,71%),#0000 var(--b2,84%));-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,#0000,#0003 7%,#000b 19%,#000 28% 72%,#000b 81%,#0003 93%,#0000),linear-gradient(#0000,#0008 7%,#000 15% var(--b1,71%),#0000 var(--b2,84%));mask-composite:intersect}
+.art img{width:100%;height:100%;object-fit:cover}
+.copy{position:absolute;z-index:6;inset:0;display:flex;align-items:flex-end;padding:0 5vw 13vh;pointer-events:none;will-change:transform,opacity}
+.copy>*{pointer-events:auto}
+body.flying .copy iframe{pointer-events:none}
+.panel{width:min(430px,100%)}
+h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;text-transform:uppercase;font-weight:300;font-size:clamp(2.6rem,11vw,12rem);line-height:.98;letter-spacing:.01em}
+.copy>h1{pointer-events:none}
+h2{font-weight:400;font-size:clamp(2.1rem,4.6vw,4.2rem);line-height:1;margin-bottom:1.1rem;text-shadow:0 2px 24px #000,0 0 6px #0009}
+.copy p{line-height:1.6;font-size:1.05rem;text-shadow:0 0 10px #000}
+.right{justify-content:flex-end;padding:0 7vw max(7vh,4.75rem) 5vw} /* stays above the music button in the corner */
+.tip{position:absolute;left:0;width:100%;bottom:14vh;text-align:center}
+.touch{display:none}
+@media(hover:none){.touch{display:inline}.mouse{display:none}}
+#s4 .copy{align-items:center;justify-content:center;padding:4rem 5vw 6rem}
+.film{width:min(1080px,100%,calc((100svh - 17rem)*16/9))}
+.frame{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 120px #1746ff66}
+[data-video-slot]{aspect-ratio:16/9;background:#000}
+[data-video-slot] iframe{width:100%;height:100%}
+.shield{position:absolute;inset:0;width:100%;height:100%}
+.shield:focus-visible{outline-offset:-6px}
+.shield[hidden]{display:none}
+
+nav{position:fixed;z-index:20;right:1.6rem;top:50%;translate:0 -50%;display:flex;flex-direction:column-reverse;gap:.3rem;align-items:flex-end} /* start at the bottom: flying in moves up */
+nav button{display:flex;align-items:center;gap:.8rem;font-size:.85rem;padding:.5rem 0;opacity:.75;text-shadow:0 0 8px #000}
+nav button::after{content:"";width:8px;height:8px;background:#fff;rotate:45deg;transition:scale .3s}
+nav button span{opacity:0;transition:opacity .3s}
+nav button:hover span,nav button:focus-visible span,nav [aria-current] span{opacity:1}
+nav [aria-current]{opacity:1}nav [aria-current]::after{scale:1.7}
+#transport{position:fixed;z-index:20;right:1rem;bottom:1rem;white-space:nowrap;border:1px solid #fff8;background:#0009;padding:.75rem 1.2rem;border-radius:3px;font-size:.95rem}
+
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#000;transition:opacity 1.3s .2s;text-align:center}
+#gate [data-enter]{padding:6rem;font-size:1.3rem;display:grid;justify-items:center;gap:2rem;transition:transform 1.4s cubic-bezier(.8,0,.3,1)}
+#gate [data-enter]::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px #b98cff,0 0 90px 30px #5a2bff;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.8}}
+#gate [data-silent]{position:absolute;bottom:7vh;opacity:.8;text-decoration:underline;text-underline-offset:.35em;padding:.6rem}
+body.entered #gate{opacity:0;pointer-events:none}body.entered #gate [data-enter]{transform:scale(14)}
+
+/* Snippet player */
+#s1{--accent:#dc8cff}#s2{--accent:#35e0ff}#s3{--accent:#84ffdc}
+.player{background:#05060ed9;border:1px solid #ffffff2b;border-radius:4px;padding:.5rem 1.1rem 1.1rem}
+.player ol{list-style:none;margin:0;padding:0}
+.player li{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #ffffff1c}
+.player a{color:inherit}
+.player li a{font-size:.85rem;padding:.7rem 0;opacity:.75;text-underline-offset:.3em;white-space:nowrap}.player li a:hover{opacity:1}
+.track{flex:1;display:flex;align-items:center;gap:.9rem;text-align:left;font-size:1.1rem;padding:.7rem 0}
+.track.on{color:var(--accent)}
+.icon{width:14px;height:14px;flex:none;background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.playing .icon{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.loading .icon{animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.bar{display:flex;align-items:center;gap:.9rem;margin:.8rem 0 .9rem}
+.bar output{font-size:.9rem;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.bar input{flex:1;min-width:0;height:24px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;background:linear-gradient(90deg,var(--accent) var(--p,0%),#ffffff3d 0) center/100% 3px no-repeat}
+.bar input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--accent);rotate:45deg}
+.bar input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:0;background:var(--accent);rotate:45deg}
+.error:empty{display:none}.copy .error{font-size:.9rem;margin-bottom:.8rem}
+.spotify{display:block;text-align:center;text-decoration:none;font-weight:500;padding:.7rem;border-radius:3px;background:#1ed760;color:#04210e!important}
+.spotify:hover{background:#4be681}
+
+/* About */
+#s5 .copy{align-items:center;justify-content:center;padding:3rem 9vw 6rem 5vw}
+.about{display:grid;grid-template-columns:auto auto;justify-content:center;gap:clamp(2rem,4vw,5rem);width:min(1320px,100%);align-items:start}
+/* Both headings share one size, small enough for the contact line to stay on one line in its column. */
+.about h2{white-space:nowrap;font-size:min(2.5rem,2.1vw)}
+@media(max-width:1000px){.about h2{font-size:min(2.5rem,6.9vw)}}
+.about>div>p{font-size:1.15rem;line-height:2.15}
+/* Each sentence stays on one line: the text shrinks slightly on small windows, then the columns stack. */
+@media(min-width:761px){.about>div>p{white-space:nowrap;font-size:min(1.15rem,1.4vw)}}
+@media(min-width:761px) and (max-width:1000px){.about{grid-template-columns:auto;justify-content:start}.about>div>p{font-size:min(1.15rem,2.15vw);line-height:1.9}}
+.mail{display:inline-block;color:#dc8cff;text-underline-offset:.3em}
+
+@media(max-width:760px){
+  #s5 .copy{padding:1.2rem 2.6rem 5.5rem 1.2rem}
+  .about{grid-template-columns:1fr;gap:2.6rem}.about>div>p{line-height:1.9}.roomy{display:none}
+  h1{font-size:15vw;font-weight:400}
+  nav{right:.9rem}nav span{display:none}
+  .copy{padding:0 1.2rem 6.5rem}.panel{max-width:calc(100% - 1.6rem)}.art,#s2 .art{width:135svh}#s3 .art{--w:min(190vw,95svh);width:var(--w);top:21.5%}#s3 .art{--gw:260vw;--b1:78%;--b2:100%}
+}
+@media(max-width:350px){.about{gap:1.2rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}

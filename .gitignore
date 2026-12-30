@@ -1,0 +1,7 @@
+# Master recordings and full-length MP3s stay on this computer
+music/
+# Early design mockups
+designs/
+# Large original covers; the site uses covers/web
+/covers/*
+!/covers/web/
