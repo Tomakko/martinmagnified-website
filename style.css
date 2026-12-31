@@ -109,7 +109,7 @@ body.entered #gate{opacity:0;pointer-events:none}body.entered #gate [data-enter]
 
 @media(max-width:760px){
   #s5 .copy{padding:1.2rem 2.6rem 5.5rem 1.2rem}
-  .about{grid-template-columns:1fr;gap:2.6rem}.about>div>p{line-height:1.9}.roomy{display:none}
+  .about{grid-template-columns:1fr;gap:2.6rem}.about>div>p{line-height:1.9}
   h1{font-size:15vw;font-weight:400}
   .copy{padding:0 1.2rem 6.5rem}
 }

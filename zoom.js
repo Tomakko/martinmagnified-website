@@ -10,8 +10,8 @@ add('s5', `<div class="copy"><div class="about">
     <p>I'm Martin Magnified, a musician from Hamburg.<br>
       I play melodic, danceable music across electronic genres.<br>
       My music takes shape live on synthesizers, built around loops and improvisation.<br>
-      It never sounds the same twice,<br class="roomy">
-      and it's best when shared.</p></div>
+      It never sounds the same twice.<br>
+      And it's best when shared.</p></div>
   <div><h2>Love to Hear From You</h2>
     <p>Write me at<br><a class="mail" href="mailto:martin.magnified@gmail.com">martin.magnified@gmail.com</a></p></div></div></div>`);
 
