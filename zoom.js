@@ -6,7 +6,7 @@ add('s4', `<div class="copy"><div class="film"><h2>This Is How I Make My Music</
   <div class="frame"><div data-video-slot></div><button class="shield" id="shield" aria-label="Play the video"></button></div></div></div>`);
 
 add('s5', `<div class="copy"><div class="about">
-  <div><h2>About</h2>
+  <div><h2>About Me</h2>
     <p>I'm Martin Magnified, a musician from Hamburg.<br>
       I play melodic, danceable music across electronic genres.<br>
       My music takes shape live on synthesizers, built around loops and improvisation.<br>
@@ -15,7 +15,7 @@ add('s5', `<div class="copy"><div class="about">
   <div><h2>Love to Hear From You</h2>
     <p>Write me at<br><a class="mail" href="mailto:martin.magnified@gmail.com">martin.magnified@gmail.com</a></p></div></div></div>`);
 
-const labels = ['Start', ...MM.ALBUMS.map(a => a.title), 'Video', 'About'];
+const labels = ['Start', ...MM.ALBUMS.map(a => a.title), 'Video', 'About Me'];
 const VIDEO_STOP = 4;
 const N = labels.length - 1;
 const range = () => track.offsetHeight - innerHeight;

@@ -44,7 +44,8 @@ h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center
 .copy>h1{pointer-events:none}
 h2{font-weight:400;font-size:clamp(2.1rem,4.6vw,4.2rem);line-height:1;margin-bottom:1.1rem;text-shadow:0 2px 24px #000,0 0 6px #0009}
 .copy p{line-height:1.6;font-size:1.05rem;text-shadow:0 0 10px #000}
-.right{justify-content:flex-end;padding:0 7vw max(7vh,4.75rem) 5vw} /* stays above the music button in the corner */
+.right{justify-content:flex-end;padding:0 10vw max(7vh,4.75rem)} /* stays above the music button in the corner */
+@media(min-width:761px){:is(#s1,#s3) .copy{padding:0 10vw max(7vh,4.75rem)}}
 .tip{position:absolute;left:0;width:100%;bottom:14vh;text-align:center}
 .touch{display:none}
 .flat .touch{display:inline}.flat .mouse{display:none}
