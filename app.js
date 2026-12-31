@@ -168,11 +168,20 @@ window.MM = (() => {
     document.querySelectorAll('[data-player]').forEach(el => {
       const a = albumOf(el.dataset.player);
       el.className = 'player';
-      el.innerHTML = `<ol>${a.tracks.map((t, i) => `<li><button class="track" data-i="${i}"><span class="icon"></span><span>${t.title}</span></button>
-          <a href="https://open.spotify.com/track/${t.spotify}" target="_blank" rel="noopener" aria-label="${t.title}: full song on Spotify">Full song</a></li>`).join('')}</ol>
+      el.innerHTML = `<ol>${a.tracks.map((t, i) => `<li><button class="track" data-i="${i}"><span class="icon"></span><span>${t.title}</span></button></li>`).join('')}</ol>
         <div class="bar"><input type="range" min="0" max="1000" value="0" aria-label="Position in the snippet"><output>0:00</output></div>
         <p class="error" role="status"></p>
         <a class="spotify" href="https://open.spotify.com/album/${a.spotify}" target="_blank" rel="noopener">Listen to ${a.title} on Spotify</a>`;
+      // Phones show one song at a time instead of the list.
+      const one = document.createElement('div'); one.className = 'one';
+      one.innerHTML = `<button class="step prev" aria-label="Previous song"></button><div class="name"></div><button class="step next" aria-label="Next song"></button>
+        <button class="ring"><span></span></button><p class="error" role="status"></p>
+        <a href="https://open.spotify.com/album/${a.spotify}" target="_blank" rel="noopener">Full album on Spotify</a>`;
+      el.after(one);
+      const name = one.querySelector('.name'), ring = one.querySelector('.ring'), n = a.tracks.length;
+      const other = k => play(a.id, (spot[a.id].i + k + n) % n, 0);
+      one.querySelector('.prev').onclick = () => other(-1); one.querySelector('.next').onclick = () => other(1);
+      ring.onclick = () => pick(a.id, spot[a.id].i);
       const tracks = [...el.querySelectorAll('.track')], range = el.querySelector('input'), out = el.querySelector('output'), err = el.querySelector('.error');
       tracks.forEach((b, i) => b.onclick = () => pick(a.id, i));
       let dragging = false;
@@ -181,7 +190,7 @@ window.MM = (() => {
       const tick = () => {
         const at = a.id === current ? position() : spot[a.id].at, dur = clip(a.id).length;
         if (!dragging) { range.value = at / (dur - OVERLAP) * 1000; }
-        range.style.setProperty('--p', range.value / 10 + '%');
+        range.style.setProperty('--p', range.value / 10 + '%'); ring.style.setProperty('--p', range.value / 10 + '%');
         const text = time(at); if (out.value !== text) out.value = text;
       };
       listeners.push(s => {
@@ -191,7 +200,10 @@ window.MM = (() => {
           b.classList.toggle('on', on); b.classList.toggle('playing', playing); b.classList.toggle('loading', playing && s.loading);
           b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + a.tracks[i].title);
         });
-        err.textContent = here && s.failed ? 'This snippet could not be loaded. Press play to try again.' : '';
+        const i = spot[a.id].i, playing = here && s.playing;
+        name.innerHTML = `${a.tracks[i].title}<small>${i + 1} of ${n}</small>`;
+        ring.classList.toggle('playing', playing); ring.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + a.tracks[i].title);
+        err.textContent = one.querySelector('.error').textContent = here && s.failed ? 'This snippet could not be loaded. Press play to try again.' : '';
         tick();
       });
       setInterval(() => { if (voice && voice.album === a.id || dragging) tick(); }, 200);
@@ -237,6 +249,7 @@ window.MM = (() => {
     };
     new ResizeObserver(size).observe(el); size();
     if (!reduced) requestAnimationFrame(function f(t) { if (w && h) draw(c, w, h, t / 1000); requestAnimationFrame(f); });
+    return size;
   }
 
   return { ALBUMS, playVideo, atVideo, follow, play, pause, toggle, canvas, reduced,

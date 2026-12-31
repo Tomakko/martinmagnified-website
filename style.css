@@ -6,7 +6,7 @@
 html{-webkit-text-size-adjust:100%;overflow-x:hidden;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 /* With a mouse, zoom.js moves the page itself so the wheel direction can be reversed. */
-html.fly,html:has(body:not(.entered)){overflow:hidden}
+html.fly,html.flat,html:has(body:not(.entered)){overflow:hidden}
 body{margin:0;background:#000;color:#fff;font-family:Tomorrow,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0}
 img,iframe,canvas{display:block}
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .copy{position:absolute;z-index:6;inset:0;display:flex;align-items:flex-end;padding:0 5vw 13vh;pointer-events:none;will-change:transform,opacity}
 .copy>*{pointer-events:auto}
 body.flying .copy iframe{pointer-events:none}
-.panel{width:min(430px,100%)}
+.panel{width:min(330px,100%)}
 h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;text-transform:uppercase;font-weight:300;font-size:clamp(2.6rem,11vw,12rem);line-height:.98;letter-spacing:.01em}
 .copy>h1{pointer-events:none}
 h2{font-weight:400;font-size:clamp(2.1rem,4.6vw,4.2rem);line-height:1;margin-bottom:1.1rem;text-shadow:0 2px 24px #000,0 0 6px #0009}
@@ -47,7 +47,10 @@ h2{font-weight:400;font-size:clamp(2.1rem,4.6vw,4.2rem);line-height:1;margin-bot
 .right{justify-content:flex-end;padding:0 7vw max(7vh,4.75rem) 5vw} /* stays above the music button in the corner */
 .tip{position:absolute;left:0;width:100%;bottom:14vh;text-align:center}
 .touch{display:none}
-@media(hover:none){.touch{display:inline}.mouse{display:none}}
+.flat .touch{display:inline}.flat .mouse{display:none}
+/* Covers are part of the canvas on phones and tablets, see zoom.js */
+.flat{overscroll-behavior:none}.flat body{touch-action:pinch-zoom}.flat #track{height:auto}
+.flat .art{display:none}.flat #warp{z-index:0}
 #s4 .copy{align-items:center;justify-content:center;padding:4rem 5vw 6rem}
 .film{width:min(1080px,100%,calc((100svh - 17rem)*16/9))}
 .frame{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 120px #1746ff66}
@@ -74,17 +77,15 @@ body.entered #gate{opacity:0;pointer-events:none}body.entered #gate [data-enter]
 
 /* Snippet player */
 #s1{--accent:#dc8cff}#s2{--accent:#35e0ff}#s3{--accent:#84ffdc}
-.player{background:#05060ed9;border:1px solid #ffffff2b;border-radius:4px;padding:.5rem 1.1rem 1.1rem}
+.player{background:#05060ed9;border:1px solid #ffffff2b;border-radius:4px;padding:.35rem 1rem 1rem}
 .player ol{list-style:none;margin:0;padding:0}
 .player li{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #ffffff1c}
-.player a{color:inherit}
-.player li a{font-size:.85rem;padding:.7rem 0;opacity:.75;text-underline-offset:.3em;white-space:nowrap}.player li a:hover{opacity:1}
-.track{flex:1;display:flex;align-items:center;gap:.9rem;text-align:left;font-size:1.1rem;padding:.7rem 0}
+.track{flex:1;display:flex;align-items:center;gap:.9rem;text-align:left;font-size:1.05rem;padding:.55rem 0}
 .track.on{color:var(--accent)}
 .icon{width:14px;height:14px;flex:none;background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
 .playing .icon{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
 .loading .icon{animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
-.bar{display:flex;align-items:center;gap:.9rem;margin:.8rem 0 .9rem}
+.bar{display:flex;align-items:center;gap:.9rem;margin:.5rem 0 .6rem}
 .bar output{font-size:.9rem;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
 .bar input{flex:1;min-width:0;height:24px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;background:linear-gradient(90deg,var(--accent) var(--p,0%),#ffffff3d 0) center/100% 3px no-repeat}
 .bar input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--accent);rotate:45deg}
@@ -109,8 +110,31 @@ body.entered #gate{opacity:0;pointer-events:none}body.entered #gate [data-enter]
   #s5 .copy{padding:1.2rem 2.6rem 5.5rem 1.2rem}
   .about{grid-template-columns:1fr;gap:2.6rem}.about>div>p{line-height:1.9}.roomy{display:none}
   h1{font-size:15vw;font-weight:400}
-  nav{right:.9rem}nav span{display:none}
-  .copy{padding:0 1.2rem 6.5rem}.panel{max-width:calc(100% - 1.6rem)}.art,#s2 .art{width:135svh}#s3 .art{--w:min(190vw,95svh);width:var(--w);top:21.5%}#s3 .art{--gw:260vw;--b1:78%;--b2:100%}
+  .copy{padding:0 1.2rem 6.5rem}
 }
 @media(max-width:350px){.about{gap:1.2rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+/* Phones: one song at a time, below the cover */
+@media(min-width:761px){.one{display:none}}
+@media(max-width:760px){
+  .panel{width:100%}
+  #s5 .copy{padding-right:1.2rem}
+  #transport{top:.9rem;right:.9rem;bottom:auto;width:44px;height:44px;padding:0;border-radius:50%;font-size:0;display:grid;place-content:center}
+  #transport::before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(15% 0,100% 50%,15% 100%)}
+  .is-playing #transport::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+  nav,.player{display:none}
+  body:is([data-stop="1"],[data-stop="2"],[data-stop="3"]) #transport{display:none}
+  .panel{text-align:center}  :is(#s1,#s2,#s3) .copy{padding-bottom:1.5rem;background:linear-gradient(#0000 60%,#000b 88%)}
+  h2{margin-bottom:.9rem}.tip{bottom:9vh}
+  .one{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;justify-items:center;row-gap:.8rem}
+  .one .name{font-size:1.15rem;text-shadow:0 0 10px #000}.one .name small{display:block;font-size:.8rem;opacity:.7;margin-top:.15rem}
+  .one .step{width:52px;height:52px;display:grid;place-items:center}.one .step::before{content:"";width:12px;height:12px;border:solid #fff;border-width:2px 0 0 2px;rotate:-45deg}.one .step.next::before{rotate:135deg}
+  .one .ring{grid-column:1/-1;width:76px;height:76px;border-radius:50%;padding:3px;background:conic-gradient(var(--accent) var(--p,0%),#ffffff38 0)}
+  .one .ring span{display:grid;place-items:center;height:100%;border-radius:50%;background:#090a14}
+  .one .ring span::before{content:"";width:20px;height:20px;background:#fff;clip-path:polygon(15% 0,100% 50%,15% 100%)}
+  .one .ring.playing span::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+  .one a{grid-column:1/-1;color:#fff;font-size:.9rem;text-underline-offset:.35em;padding:.5rem}
+  .one .error{grid-column:1/-1;margin:0}
+}
+/* Phones held sideways: little height, so a tighter About page and no stop names */
+@media(max-height:480px) and (orientation:landscape){nav span{display:none}#s5 .copy{padding-top:1rem;padding-bottom:1rem}.about{gap:1rem}.about h2{font-size:1.5rem;margin-bottom:.4rem}.about>div>p{line-height:1.55;font-size:min(1rem,2vw)}}
