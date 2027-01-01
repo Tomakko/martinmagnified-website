@@ -41,6 +41,7 @@ function flyTo(i) {
   if (MM.reduced) { pos = goal; render(pos); repaint(); }
 }
 const step = n => { if (took > .6) flyTo(goal + n); }; // a swipe during the flight must not skip a stop
+onward.onclick = () => step(1);             // phones and tablets: arrow to the next stop
 function render(p) {
   scenes.forEach((s, i) => {
     const d = p - i;                         // <0 still ahead, >0 already flown through
@@ -59,8 +60,11 @@ function render(p) {
     if (!MM.reduced) copy.style.transform = `scale(${i ? 1 + d * .8 : Math.exp(d * 2)})`;
   });
   const near = Math.round(p);
+  // The arrow vanishes at once when a flight starts and is back at once when the player has faded in.
+  onward.style.visibility = Math.abs(p - goal) < .02 ? 'visible' : 'hidden';
   if (near !== shown) {
     shown = near; document.body.dataset.stop = near;
+    onward.hidden = near === N; onward.setAttribute('aria-label', 'Next: ' + labels[near + 1]);
     [...stops.children].forEach((b, i) => i === near ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     if (near !== VIDEO_STOP) shield.hidden = false;
     // Music follows the album once the visitor settles there. The start screen has its own piece;

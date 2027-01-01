@@ -137,5 +137,13 @@ body.entered #gate{opacity:0;pointer-events:none}body.entered #gate [data-enter]
   .one a{grid-column:1/-1;color:#fff;font-size:.9rem;text-underline-offset:.35em;padding:.5rem}
   .one .error{grid-column:1/-1;margin:0}
 }
+/* Swipe cue on phones and tablets: an arrow up to the next stop */
+#onward{display:none}
+.flat #onward:not([hidden]){position:fixed;z-index:20;left:50%;translate:-50% 0;top:.7rem;filter:drop-shadow(0 0 4px #000);display:grid;place-items:center;width:6rem;height:2.6rem}
+#onward::before{content:"";width:13px;height:13px;border:solid #fff;border-width:2px 0 0 2px;rotate:45deg;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,55%,100%{translate:0 0}75%{translate:0 -7px}}
+/* the start text explains the arrow, so it sits right below it */
+.flat .tip{top:3.5rem;bottom:auto}
+@media(max-height:480px) and (orientation:landscape){.flat #onward:not([hidden]){display:none}.flat .tip{top:auto;bottom:4vh}}
 /* Phones held sideways: little height, so a tighter About page and no stop names */
 @media(max-height:480px) and (orientation:landscape){nav span{display:none}#s5 .copy{padding-top:1rem;padding-bottom:1rem}.about{gap:1rem}.about h2{font-size:1.5rem;margin-bottom:.4rem}.about>div>p{line-height:1.55;font-size:min(1rem,2vw)}}

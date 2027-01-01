@@ -3,7 +3,7 @@ window.MM = (() => {
   const ALBUMS = [
     { id: 'polyphera', title: 'Polyphera', spotify: '7kspfqfKD0fqqIA8sP9Mg2', cover: 'covers/web/polyphera.jpg', tracks: [
       { title: 'Ionosphere', file: 'ionosphere', length: 49, spotify: '7KTU4oiKVwF7HqAnAtq1Xg' },
-      { title: 'Epicore', file: 'epicore', length: 59, spotify: '1KDLc8GNTkbYBJXYMsJKu5' },
+      { title: 'Epicore', file: 'epicore', length: 57, spotify: '1KDLc8GNTkbYBJXYMsJKu5' },
       { title: 'Arabico', file: 'arabico', length: 33, spotify: '68xRSuMcVm7RKk2cQTkRVA' }] },
     { id: 'jungle', title: 'Jungle Juice', spotify: '4UnCRFSst2EktBlodzDlqN', cover: 'covers/web/jungle_juice.jpg', tracks: [
       { title: 'Midnight', file: 'midnight', length: 67, spotify: '2tN72DMTHu6jQKDV6N7cco' },
@@ -41,7 +41,7 @@ window.MM = (() => {
     let p = cache.get(file);
     if (p) cache.delete(file);
     else {
-      p = fetch(`audio/${file}.mp3?v=7`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })
+      p = fetch(`audio/${file}.mp3?v=10`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })
         .then(b => new OfflineAudioContext(2, 1, 44100).decodeAudioData(b));
       p.catch(() => cache.delete(file));
     }
